@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Best Label Printer for Small Business (2026): Rollo vs Brother Compared — SmallBiz Tool Picks</title>
-  <meta name="description" content="Looking for the best label printer for a small business? Rollo prints shipping labels at home; the Brother PT-D210 labels stock and shelves. Honest pros, cons, and who should buy which.">
+  <title>Shipping Label Printer Savings Calculator | Rollo vs Brother</title>
+  <meta name="description" content="Calculate monthly label savings and break-even time using your own costs. Compare Rollo USB for parcels with Brother PT-D210 for shelves.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -27,7 +27,7 @@
 
 <section class="hero">
   <h1>Best Label Printer for a Small Business: Rollo vs Brother</h1>
-  <p>Two different printers, two different jobs. If you ship orders, you want the Rollo. If you need stock and shelves labelled, you want the Brother. This page compares them honestly — pros, cons, and who each one is really for — so you buy the right one the first time.</p>
+  <p>Shipping orders? Use the calculator to decide whether switching to thermal labels saves enough to justify the purchase. For shelves and bins, compare narrow tape options below.</p>
 </section>
 
 <main class="page">
@@ -36,6 +36,44 @@
     <strong>Disclosure:</strong> We earn a commission if you buy through the links on this page — at no extra cost to you. As an Amazon Associate I earn from qualifying purchases. See our full <a href="disclosure.html">affiliate disclosure</a>.
   </div>
 
+  <section id="calculator" class="money-note">
+    <h2>When will a shipping label printer pay for itself?</h2>
+    <p>Enter your costs in US dollars. Include paper, ink and tape in your current cost. Leave out postage, which you still pay either way. The sample costs are illustrative.</p>
+    <form id="label-costs">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:1rem">
+        <label>Labels per month<input style="display:block;width:100%;box-sizing:border-box;font:inherit;padding:.55rem" type="number" min="0" max="10000000" required step="1" value="100" placeholder="Enter your quote"></label>
+        <label>Current cost per label ($)<input style="display:block;width:100%;box-sizing:border-box;font:inherit;padding:.55rem" type="number" min="0" max="10000000" required step="0.001" value="0.15" placeholder="Enter your quote"></label>
+        <label>Thermal cost per label ($)<input style="display:block;width:100%;box-sizing:border-box;font:inherit;padding:.55rem" type="number" min="0" max="10000000" required step="0.001" value="0.05" placeholder="Enter your quote"></label>
+        <label>Upfront cost ($)<input style="display:block;width:100%;box-sizing:border-box;font:inherit;padding:.55rem" type="number" min="0" max="10000000" required step="0.01" value="" placeholder="Enter your quote"></label>
+      </div>
+      <p><output aria-live="polite" style="font-weight:bold"></output></p>
+      <button type="reset">Reset example</button>
+    </form>
+    <p>For example, saving 10¢ on each of 100 labels saves $10 per month on supplies. Divide your upfront cost by monthly savings and round up to the next full month. This estimate excludes time, repairs and financing.</p>
+    <p><a href="#shipping">Check the USB shipping printer</a> or <a href="label-printer-showdown.html#size-check">choose by label size</a>.</p>
+  </section>
+  <script>
+  (function(){
+    const form=document.getElementById('label-costs');
+    const fields=Array.from(form.querySelectorAll('input'));
+    function estimate(n,oldCost,newCost,price){
+      const mills=n*(Math.round(oldCost*1000)-Math.round(newCost*1000));
+      if(!n) return 'Enter a monthly label count above zero.';
+      if(mills<=0) return 'No supply savings at these costs. Keep your current setup if saving money is the goal.';
+      const money=(mills/1000).toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:3});
+      const months=Math.ceil(Math.round(price*1000)/mills);
+      return money+' estimated monthly savings. '+(price===null?'Enter your upfront cost to see when you break even.':months===0?'No upfront cost.':'Break-even in '+months+(months===1?' month.':' months.'));
+    }
+    function update(){
+      const valid=fields.every((f,i)=>f.validity.valid||(i===3&&f.validity.valueMissing&&!f.validity.badInput));
+      form.querySelector('output').textContent=valid?estimate(...fields.map(f=>f.value===''?null:f.valueAsNumber)):'Check your entries. Use whole labels and nonnegative costs.';
+    }
+    form.addEventListener('input',update);
+    form.addEventListener('reset',()=>setTimeout(update,0));
+    form.addEventListener('submit',e=>{e.preventDefault();update();});
+    update();
+  })();
+  </script>
   <section>
     <h2>Quick verdict</h2>
     <p><strong>Shipping orders from home or a small workshop?</strong> Get the Rollo — it prints shipping labels at home, with no ink to buy, so parcels leave without a post-office trip.</p>
@@ -44,7 +82,7 @@
   </section>
 
   <section class="product">
-    <h2>1. Rollo USB Shipping Label Printer — best for shipping labels</h2>
+    <h2 id="shipping">1. Rollo USB Shipping Label Printer — best for shipping labels</h2>
     <p>Rollo is a thermal shipping-label printer: it connects to your computer by USB and prints the labels your orders need, at home, the moment you pack them. Reviewers consistently pick it for small sellers who ship every week.</p>
     <p><strong>Pros</strong></p>
     <ul>
